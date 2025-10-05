@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eng-Ibrahim Mohamed</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ---------- عام ---------- */
+    :root{
+      --bg-1: #071023;
+      --bg-2: #081226;
+      --accent: #00b4d8;
+      --gold: #ffb703;
+      --card-bg: rgba(255,255,255,0.06);
+      --slow: 1.2s;
+      --slower: 1.8s;
+    }
+    html[dir="rtl"]{ direction: rtl; }
+    html[dir="ltr"]{ direction: ltr; }
+    body {
+      margin:0;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at 20% 20%, var(--bg-1), #000);
+      color:#fff;
+      overflow-x:hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ---------- خلفية النجوم (ناعمة وبطيئة) ---------- */
+    .stars {
+      position: fixed;
+      inset:0;
+      background-image:
+        radial-gradient(white 1px, transparent 1px);
+      background-size: 3px 3px;
+      opacity: 0.12;
+      z-index: -2;
+      animation: starsMove 120s linear infinite;
+    }
+    @keyframes starsMove { from{transform: translateY(0);} to{transform: translateY(-2000px);} }
+
+    /* ---------- هيدر + لوجو + تبديل اللغة + صوت ---------- */
+    .topbar{
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:1050;
+      background: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0.45));
+      backdrop-filter: blur(6px);
+      padding:10px 18px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand{ font-weight:700; letter-spacing:0.6px; }
+    .controls { margin-inline-start:auto; display:flex; gap:8px; align-items:center; }
+    .lang-switch, .audio-btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.12);
+      color:#fff;
+      padding:6px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      transition: transform .25s, background .25s;
+    }
+    .lang-switch:hover, .audio-btn:hover{ transform: translateY(-3px); background: rgba(255,255,255,0.03); }
+    .hamburger{
+      width:40px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);
+      display:flex;align-items:center;justify-content:center;cursor:pointer;
+      background:transparent;
+    }
+
+    /* ---------- الحاوية الرئيسية ---------- */
+    .container-main{ max-width:980px; margin:150px auto 80px; padding:18px; }
+
+    /* ---------- كرت البروفايل ---------- */
+    .card-profile{
+      background: var(--card-bg);
+      border-radius:16px;
+      padding:30px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      text-align:center;
+      overflow:hidden;
+    }
+    .avatar{
+      width:150px;height:150px;border-radius:50%;object-fit:cover;
+      border:4px solid rgba(0,180,216,0.15);
+      box-shadow: 0 8px 30px rgba(0,180,216,0.08);
+      display:inline-block;
+      transform-origin:center;
+      opacity:0; transform: translateY(30px) scale(.98);
+      transition: transform var(--slower) ease, opacity var(--slower) ease;
+    }
+    .name{ margin-top:14px; font-size:24px; font-weight:700; opacity:0; transform: translateY(20px); transition: all var(--slower) ease; }
+    .subtitle{ color: rgba(255,255,255,0.72); margin-bottom:18px; opacity:0; transform: translateY(20px); transition: all calc(var(--slower) + .2s) ease; }
+
+    /* ---------- أزرار روابط سريعة ---------- */
+    .quick-links{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px; opacity:0; transform: translateY(20px); transition: all calc(var(--slower)+.3s) ease; }
+    .quick-links a{ border-radius:10px; padding:8px 12px; border:1px solid rgba(255,255,255,0.08); color:#fff; text-decoration:none; background:transparent; transition: transform .25s, background .25s; }
+    .quick-links a:hover{ transform: translateY(-4px); background: rgba(255,255,255,0.03); }
+
+    /* ---------- اللغات والـ progress each separate ---------- */
+    .skills{ margin-top:8px; display:grid; gap:10px; }
+    .skill {
+      display:flex; flex-direction:column; gap:8px;
+      background: rgba(255,255,255,0.03);
+      padding:12px;border-radius:10px;opacity:0; transform: translateY(18px);
+      transition: all var(--slower) cubic-bezier(.2,.9,.3,1);
+    }
+    .skill .row{ align-items:center; }
+    .skill .label{ font-weight:600; }
+    .progress { height:10px; background: rgba(255,255,255,0.04); border-radius:8px; overflow:hidden; }
+    .progress-bar{ height:100%; transition: width 2s cubic-bezier(.2,.9,.3,1); }
+
+    /* star rating */
+    .rating{ margin-top:10px; display:flex; gap:10px; justify-content:center; align-items:center; opacity:0; transform: translateY(18px); transition: all var(--slower) ease; }
+    .rating .star{ font-size:26px; cursor:pointer; color: rgba(255,255,255,0.36); transition: transform .28s, color .28s; }
+    .rating .star:hover{ transform:scale(1.25); color: var(--gold); }
+    .rating .star.checked{ color: var(--gold); transform: scale(1.05); }
+
+    /* التعليقات */
+    .comments{ margin-top:18px; text-align:start; display:flex; flex-direction:column; gap:10px; opacity:0; transform: translateY(18px); transition: all var(--slower) ease; }
+    .comment-item{ background: rgba(255,255,255,0.03); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:6px; transform: translateY(14px); opacity:0; transition: all .8s ease; }
+    .comment-item.show{ transform: translateY(0); opacity:1; }
+
+    /* form */
+    .comment-form input, .comment-form textarea{ background: rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.06); color:#fff; }
+    .comment-form button{ border-radius:10px; }
+
+    /* المنصة و تسجيل الدخول كأقسام منفصلة */
+    section.page-section{ margin-top:36px; padding:26px; background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:12px; opacity:0; transform: translateY(18px); transition: all var(--slower) ease; }
+
+    /* offcanvas (قائمة جانبية أنيقة) */
+    .offcanvas-custom{
+      width:320px; background: linear-gradient(180deg,#071223,#05101a);
+      color:#fff; padding:18px;
+      transform: translateX(-20px); opacity:0; transition: transform .6s ease, opacity .6s ease;
+    }
+    .offcanvas-custom.showme{ transform: translateX(0); opacity:1; }
+    .offcanvas-custom a{ color:#fff; display:block; padding:10px 6px; text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.03); }
+    .offcanvas-custom a:hover{ color:var(--accent); background: rgba(255,255,255,0.02); border-radius:8px; }
+
+    /* زر التحميل وتجربة الظهور المتسلسل */
+    .appear { opacity:1 !important; transform: none !important; }
+
+    html[dir="ltr"] .topbar{ direction:ltr; }
+    html[dir="ltr"] .quick-links{ justify-content:flex-start; }
+
+    @media (max-width:720px){
+      .container-main{ margin-top:120px; padding:14px; }
+      .offcanvas-custom{ width:260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <div class="hamburger" id="openMenu" title="قائمة">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="2" rx="1" fill="white"/><rect y="6" width="20" height="2" rx="1" fill="white"/><rect y="12" width="20" height="2" rx="1" fill="white"/></svg>
+    </div>
+
+    <div class="brand">Eng-Abrahiam Mohamed </div>
+
+    <div class="controls">
+      <button class="lang-switch" id="toggleLang" title="تبديل اللغة">AR / EN</button>
+      <button class="audio-btn" id="audioToggle" title="تشغيل/إيقاف الموسيقى">🔊</button>
+    </div>
+  </div>
+
+  <div id="offcanvas" class="offcanvas-custom" style="position:fixed;top:72px;left:12px;z-index:1200;display:block;">
+    <h5 id="menuTitle">القائمة</h5>
+    <nav id="menuLinks" aria-label="menu">
+      <a href="index.html" class="menu-link">🏠 الصفحة الرئيسية</a>
+      <a href="html/brogect center/index.html" class="menu-link">🎓 المنصة التعليمية</a>
+      <a href="html/ligen.html" class="menu-link">🔐 تسجيل الدخول</a>
+    </nav>
+  </div>
+
+  <!-- محتوى الصفحة -->
+  <main class="container-main" id="home">
+    <div class="card-profile" role="region" aria-label="profile card">
+      <img src="2.jpg" alt="Ibrahim" id="avatar" class="avatar">
+      <div class="name" id="displayName">Eng-Abrahiam Mohamed</div>
+      <div class="subtitle" id="displaySubtitle">مهندس برمجيات ومصمم مواقع</div>
+
+      <div class="quick-links" id="quickLinks">
+        <a href="index.html" class="btn-link" id="linkProjects">المشاريع</a>
+        <a href="html/brogect center/index.html" class="btn-link" id="linkPlatform">المنصة التعليمية</a>
+        <a href="html/ligen.html" class="btn-link" id="linkLogin">تسجيل الدخول</a>
+      </div>
+
+      <h4 style="margin-top:8px" id="skillsTitle">مستويات اللغات والتقنيات</h4>
+
+      <div class="skills" id="skillsList">
+        <div class="skill" data-percent="90"><div class="d-flex justify-content-between"><div class="label">HTML</div><div class="percent">90%</div></div><div class="progress"><div class="progress-bar bg-danger" style="width:0%"></div></div></div>
+        <div class="skill" data-percent="85"><div class="d-flex justify-content-between"><div class="label">CSS</div><div class="percent">85%</div></div><div class="progress"><div class="progress-bar bg-primary" style="width:0%"></div></div></div>
+        <div class="skill" data-percent="75"><div class="d-flex justify-content-between"><div class="label">JavaScript</div><div class="percent">75%</div></div><div class="progress"><div class="progress-bar bg-warning" style="width:0%"></div></div></div>
+        <div class="skill" data-percent="80"><div class="d-flex justify-content-between"><div class="label">Bootstrap</div><div class="percent">80%</div></div><div class="progress"><div class="progress-bar bg-info" style="width:0%"></div></div></div>
+        <div class="skill" data-percent="60"><div class="d-flex justify-content-between"><div class="label">PHP</div><div class="percent">60%</div></div><div class="progress"><div class="progress-bar bg-success" style="width:0%"></div></div></div>
+      </div>
+
+      <!-- rating -->
+      <div class="rating" aria-label="rating area">
+        <span class="star" data-value="1">★</span>
+        <span class="star" data-value="2">★</span>
+        <span class="star" data-value="3">★</span>
+        <span class="star" data-value="4">★</span>
+        <span class="star" data-value="5">★</span>
+      </div>
+
+      <!-- comment form -->
+      <form id="commentForm" class="comment-form" style="margin-top:14px;">
+        <input id="visitorName" type="text" class="form-control mb-2" placeholder="اسمك (اختياري)">
+        <textarea id="visitorComment" class="form-control mb-2" rows="3" placeholder="اكتب تعليقك هنا..."></textarea>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-end">
+          <button type="submit" class="btn btn-outline-light">نشر التعليق</button>
+        </div>
+      </form>
+
+      <div class="comments" id="commentsList" aria-live="polite"></div>
+
+    </div>
+
+    <!-- قسم المنصة -->
+    <section id="platform" class="page-section">
+      <h3 id="platformTitle">المنصة التعليمية</h3>
+      <p id="platformText">منصتي التعليمية تحتوي على كورسات البرمجة والتصميم وبرامج الأوفيس.</p>
+      <a id="platformBtn" href="#" class="btn btn-outline-info">الدخول إلى المنصة</a>
+    </section>
+
+    <!-- قسم تسجيل الدخول (نماذج شكلية) -->
+    <section id="login" class="page-section">
+      <h3 id="loginTitle">تسجيل الدخول</h3>
+      <form style="max-width:420px;margin:0 auto;">
+        <input type="text" class="form-control mb-2" placeholder="اسم المستخدم">
+        <input type="password" class="form-control mb-2" placeholder="كلمة المرور">
+        <button class="btn btn-outline-light w-100">دخول</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- audio (inspirational) -->
+  <audio id="bgAudio" loop preload="auto">
+    <!-- you should replace the src below with your chosen inspirational audio file path/url -->
+    <source src="inspiring-loop.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    /* ---------- بيانات النصوص ثنائية اللغة ---------- */
+    const texts = {
+      ar: {
+        brand: "Ibrahim Profile",
+        menuTitle: "القائمة",
+        menuHome: "🏠 الصفحة الرئيسية",
+        menuPlatform: "🎓 المنصة التعليمية",
+        menuLogin: "🔐 تسجيل الدخول",
+        name: "إبراهيم",
+        subtitle: "مهندس برمجيات ومصمم مواقع",
+        projects: "المشاريع",
+        platformTitle: "المنصة التعليمية",
+        platformText: "منصتي التعليمية تحتوي على كورسات البرمجة والتصميم وبرامج الأوفيس.",
+        platformBtn: "الدخول إلى المنصة",
+        loginTitle: "تسجيل الدخول",
+        placeholderName: "اسمك (اختياري)",
+        placeholderComment: "اكتب تعليقك هنا...",
+        commentBtn: "نشر التعليق",
+      },
+      en: {
+        brand: "Ibrahim Profile",
+        menuTitle: "Menu",
+        menuHome: "🏠 Home",
+        menuPlatform: "🎓 Learning Platform",
+        menuLogin: "🔐 Login",
+        name: "Ibrahim",
+        subtitle: "Software Engineer & Web Designer",
+        projects: "Projects",
+        platformTitle: "Learning Platform",
+        platformText: "My platform includes programming, design and office courses.",
+        platformBtn: "Enter Platform",
+        loginTitle: "Login",
+        placeholderName: "Your name (optional)",
+        placeholderComment: "Write your comment...",
+        commentBtn: "Post Comment",
+      }
+    };
+
+    /* ---------- عناصر الصفحة ---------- */
+    const root = document.documentElement;
+    const toggleLangBtn = document.getElementById('toggleLang');
+    const audioToggle = document.getElementById('audioToggle');
+    const bgAudio = document.getElementById('bgAudio');
+    const offcanvas = document.getElementById('offcanvas');
+    const openMenu = document.getElementById('openMenu');
+    const menuTitleEl = document.getElementById('menuTitle');
+    const menuLinks = document.querySelectorAll('.menu-link');
+    const brandEl = document.querySelector('.brand');
+    const displayName = document.getElementById('displayName');
+    const displaySubtitle = document.getElementById('displaySubtitle');
+    const quickLinks = document.getElementById('quickLinks');
+    const skills = document.querySelectorAll('.skill');
+    const stars = document.querySelectorAll('.star');
+    const commentsList = document.getElementById('commentsList');
+    const commentForm = document.getElementById('commentForm');
+    const visitorName = document.getElementById('visitorName');
+    const visitorComment = document.getElementById('visitorComment');
+    const platformTitle = document.getElementById('platformTitle');
+    const platformText = document.getElementById('platformText');
+    const platformBtn = document.getElementById('platformBtn');
+    const loginTitle = document.getElementById('loginTitle');
+
+    /* ---------- حالة مبدئية ---------- */
+    let lang = localStorage.getItem('site_lang') || 'ar';
+    let rating = 0;
+    let commentsKey = 'ib_comments_v1';
+    let audioEnabled = localStorage.getItem('audio_enabled') === '1';
+
+    /* ---------- تبديل اللغة ---------- */
+    function applyLanguage() {
+      const t = texts[lang];
+      document.documentElement.lang = (lang === 'ar') ? 'ar' : 'en';
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      brandEl.textContent = t.brand;
+      menuTitleEl.textContent = t.menuTitle;
+      menuLinks[0].textContent = t.menuHome;
+      menuLinks[1].textContent = t.menuPlatform;
+      menuLinks[2].textContent = t.menuLogin;
+      displayName.textContent = t.name;
+      displaySubtitle.textContent = t.subtitle;
+      document.getElementById('linkProjects').textContent = t.projects;
+      platformTitle.textContent = t.platformTitle;
+      platformText.textContent = t.platformText;
+      platformBtn.textContent = t.platformBtn;
+      loginTitle.textContent = t.loginTitle;
+      visitorName.placeholder = t.placeholderName;
+      visitorComment.placeholder = t.placeholderComment;
+      document.querySelector('.comment-form button').textContent = t.commentBtn;
+      toggleLangBtn.textContent = (lang==='ar')? 'AR / EN' : 'AR / EN';
+      // store preference
+      localStorage.setItem('site_lang', lang);
+      // adjust alignment classes if needed (bootstrap utilities)
+      // small handling: reorder quick links alignment
+      if(lang === 'en'){
+        quickLinks.style.justifyContent = 'flex-start';
+      } else {
+        quickLinks.style.justifyContent = 'center';
+      }
+    }
+
+    toggleLangBtn.addEventListener('click', ()=>{
+      lang = (lang === 'ar') ? 'en' : 'ar';
+      applyLanguage();
+    });
+
+    /* ---------- قائمة جانبية: فتح/اغلاق مع أنميشن بطيء شيك ---------- */
+    let offOpen = true; // show by default on desktop
+    function showOffcanvas(){
+      offcanvas.classList.add('showme');
+    }
+    function hideOffcanvas(){
+      offcanvas.classList.remove('showme');
+    }
+    openMenu.addEventListener('click', ()=>{
+      // toggle
+      if(offcanvas.classList.contains('showme')) hideOffcanvas(); else showOffcanvas();
+    });
+    // close offcanvas when clicking a link
+    menuLinks.forEach(a=> a.addEventListener('click', ()=> hideOffcanvas()) );
+
+    /* ---------- تحميل وتعريف أنيميشن الظهور المتسلسل ---------- */
+    function entranceSequence(){
+      // avatar
+      const avatar = document.getElementById('avatar');
+      setTimeout(()=>{ avatar.style.opacity=1; avatar.style.transform='translateY(0) scale(1)'; }, 200);
+      setTimeout(()=>{ displayName.classList.add('appear'); displayName.style.opacity=1; displayName.style.transform='translateY(0)'; }, 700);
+      setTimeout(()=>{ displaySubtitle.classList.add('appear'); }, 1000);
+      setTimeout(()=>{ quickLinks.classList.add('appear'); }, 1400);
+      // skills appear one-by-one and animate progress
+      skills.forEach((el, i)=>{
+        setTimeout(()=>{ el.classList.add('appear'); const bar = el.querySelector('.progress-bar'); const pct = el.getAttribute('data-percent')+'%'; bar.style.width = pct; }, 1700 + i*350);
+      });
+      // rating & form & existing comments
+      setTimeout(()=>{ document.querySelector('.rating').classList.add('appear'); }, 3300);
+      setTimeout(()=>{ document.querySelector('.comments').classList.add('appear'); renderComments(); }, 3600);
+      // sections
+      setTimeout(()=>{ document.querySelectorAll('.page-section').forEach(s=>s.classList.add('appear')); }, 4200);
+    }
+
+    /* ---------- تقييم بالنجوم (تغيير اللون وحفظ لغرض العرض) ---------- */
+    stars.forEach(s => {
+      s.addEventListener('click', ()=> {
+        rating = parseInt(s.dataset.value);
+        stars.forEach(x => x.classList.toggle('checked', parseInt(x.dataset.value) <= rating));
+      });
+      s.addEventListener('mouseover', ()=> s.style.transform = 'scale(1.12)');
+      s.addEventListener('mouseout', ()=> s.style.transform = '');
+    });
+
+    /* ---------- تعليقات مخزنة محليًا + عرض بمؤثر دخول بطيء ---------- */
+    function saveComments(arr){ localStorage.setItem(commentsKey, JSON.stringify(arr)); }
+    function loadComments(){ try{ return JSON.parse(localStorage.getItem(commentsKey)||'[]'); }catch(e){ return []; } }
+
+    function renderComments(){
+      const arr = loadComments();
+      commentsList.innerHTML = '';
+      if(arr.length === 0){
+        commentsList.innerHTML = `<div style="color:rgba(255,255,255,0.6);padding:10px;border-radius:8px">لا توجد تعليقات بعد.</div>`;
+        return;
+      }
+      // show newest first
+      arr.slice().reverse().forEach((c, idx)=>{
+        const node = document.createElement('div');
+        node.className = 'comment-item';
+        node.innerHTML = `
+          <div style="display:flex;justify-content:space-between;gap:8px;"><strong>${escapeHtml(c.name|| (lang==='ar'?'زائر':'Visitor'))}</strong><small style="color:rgba(255,255,255,0.6)">${c.date}</small></div>
+          <div style="color:var(--gold)">${'★'.repeat(c.rating)}${'☆'.repeat(5-c.rating)}</div>
+          <div style="color:rgba(255,255,255,0.9)">${escapeHtml(c.text)}</div>
+        `;
+        commentsList.appendChild(node);
+        // show with stagger
+        setTimeout(()=> node.classList.add('show'), 200 + idx*220);
+        setTimeout(()=> node.classList.add('show'), 220 + idx*240);
+        node.classList.add('show'); // ensure class present for CSS transition
+        node.classList.add('showme'); // no harm if not used
+      });
+    }
+
+    commentForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = visitorName.value.trim() || (lang==='ar'?'زائر':'Visitor');
+      const text = visitorComment.value.trim();
+      if(!text || rating === 0){ alert(lang==='ar' ? 'رجاءً اكتب تعليقًا واختر تقييمًا' : 'Please write a comment and choose a rating'); return; }
+      const arr = loadComments();
+      arr.push({ name, text, rating, date: new Date().toLocaleString(lang==='ar'?'ar-EG':'en-GB') });
+      saveComments(arr);
+      visitorName.value=''; visitorComment.value=''; rating=0; stars.forEach(x=>x.classList.remove('checked'));
+      renderComments();
+    });
+
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]; }); }
+
+    /* ---------- audio control (autoplay preference stored) ---------- */
+    function setAudioState(on){
+      audioEnabled = !!on;
+      try{ bgAudio.volume = 0.18; }catch(e){}
+      if(audioEnabled){
+        bgAudio.play().catch(()=>{}); // may be blocked; user can press button
+        audioToggle.textContent = '🔊';
+        localStorage.setItem('audio_enabled','1');
+      } else {
+        try{ bgAudio.pause(); }catch(e){}
+        audioToggle.textContent = '🔈';
+        localStorage.setItem('audio_enabled','0');
+      }
+    }
+    audioToggle.addEventListener('click', ()=>{
+      setAudioState(!audioEnabled);
+    });
+
+    // try to set initial audio (may be blocked by browser)
+    if(audioEnabled) { setAudioState(true); } else { setAudioState(false); }
+
+    /* ---------- small helpers ---------- */
+    function initFromStorage(){
+      if(!localStorage.getItem(commentsKey)) saveComments([]);
+      applyLanguage();
+      entranceSequence();
+      // try load audio preference
+      if(localStorage.getItem('audio_enabled') === null){
+        // enable by default but allow browser to block
+        setAudioState(true);
+      } else {
+        setAudioState(localStorage.getItem('audio_enabled') === '1');
+      }
+
+      // show offcanvas on larger screens by default
+      if(window.innerWidth > 900) showOffcanvas(); else hideOffcanvas();
+    }
+
+    // start
+    initFromStorage();
+
+    /* ---------- accessibility: close offcanvas on esc ---------- */
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') hideOffcanvas(); });
+
+    /* ---------- smooth scroll focus handling for links inside menu ---------- */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){
+          ev.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    /* ---------- resize behavior (responsive) ---------- */
+    window.addEventListener('resize', ()=>{
+      if(window.innerWidth > 900) showOffcanvas(); else hideOffcanvas();
+    });
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⭐ تسجيل الدخول | Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at bottom, #020111 0%, #000000 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* خلفية النجوم */
+    .stars, .stars2, .stars3 {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background-repeat: repeat;
+      background-size: contain;
+      z-index: 0;
+      animation: moveStars 200s linear infinite;
+    }
+
+    .stars {
+      background-image: url('https://i.ibb.co/2FsfXqM/stars1.png');
+      animation-duration: 150s;
+    }
+    .stars2 {
+      background-image: url('https://i.ibb.co/yVZbN6Y/stars.png');
+      animation-duration: 250s;
+      opacity: 0.6;
+    }
+    .stars3 {
+      background-image: url('https://i.ibb.co/wS7Hyz6/stars3.png');
+      animation-duration: 350s;
+      opacity: 0.3;
+    }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: -10000px 5000px; }
+    }
+
+    /* الصندوق */
+    .login-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 40px;
+      text-align: center;
+      width: 320px;
+      color: #fff;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 26px;
+      color: #ffd700;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px #ffd700;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      text-align: center;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    input:focus {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: #ffd700;
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #fff;
+    }
+
+    .lang {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .lang button {
+      width: auto;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .lang button:hover {
+      background: #ffd700;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <!-- خلفية النجوم -->
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+
+  <div class="login-box" id="loginBox">
+    <h2 id="title">تسجيل الدخول</h2>
+    <input type="text" id="username" placeholder="أدخل الاسم / Enter your name">
+    <input type="password" id="password" placeholder="أدخل كلمة المرور / Enter your password">
+    <button id="loginBtn">دخول / Login</button>
+    <div class="lang">
+      <button onclick="setLang('ar')">عربي</button>
+      <button onclick="setLang('en')">English</button>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const title = document.getElementById('title');
+      const name = document.getElementById('username');
+      const pass = document.getElementById('password');
+      const btn = document.getElementById('loginBtn');
+
+      if (lang === 'ar') {
+        document.body.dir = 'rtl';
+        title.textContent = 'تسجيل الدخول';
+        name.placeholder = 'أدخل الاسم / Enter your name';
+        pass.placeholder = 'أدخل كلمة المرور / Enter your password';
+        btn.textContent = 'دخول / Login';
+      } else {
+        document.body.dir = 'ltr';
+        title.textContent = 'Login';
+        name.placeholder = 'Enter your name / أدخل الاسم';
+        pass.placeholder = 'Enter your password / أدخل كلمة المرور';
+        btn.textContent = 'Login / دخول';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملفي الشخصي | My Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: black;
+      overflow-x: hidden;
+    }
+
+    /* خلفية النجوم */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: url('https://cdn.pixabay.com/photo/2013/07/12/19/25/star-154494_1280.png');
+      animation: moveStars 80s linear infinite;
+      z-index: -1;
+    }
+    @keyframes moveStars {
+      from {background-position: 0 0;}
+      to {background-position: 10000px 10000px;}
+    }
+
+    /* القائمة الجانبية */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 250px;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      transform: translateX(100%);
+      transition: 0.6s ease;
+      z-index: 10;
+    }
+    .sidebar.active {
+      transform: translateX(0);
+    }
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      padding: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      background: #222;
+      padding-left: 25px;
+    }
+
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+      z-index: 11;
+      transition: 0.3s;
+    }
+    .menu-btn:hover {color: gold;}
+
+    .container {
+      text-align: center;
+      color: white;
+      margin-top: 120px;
+    }
+
+    img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid gold;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    h1 {
+      margin-top: 15px;
+      animation: fadeIn 3s ease forwards;
+    }
+
+    .skills {
+      margin-top: 30px;
+    }
+
+    .skill {
+      width: 80%;
+      margin: auto;
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .skill span {
+      display: block;
+      color: gold;
+      font-weight: bold;
+    }
+
+    .progress {
+      height: 10px;
+      background: #333;
+    }
+
+    .progress-bar {
+      background: gold;
+      transition: width 2s ease;
+    }
+
+    .comments {
+      margin-top: 50px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px;
+      width: 80%;
+      margin-inline: auto;
+    }
+
+    textarea {
+      width: 100%;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button {
+      margin-top: 10px;
+      background: gold;
+      color: black;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+    button:hover {background: #ffcc00;}
+
+    .lang-btn, .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: gold;
+      border: none;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .music-btn {
+      right: 70px;
+    }
+
+    .lang-btn:hover, .music-btn:hover {background: #fff;}
+
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+
+  <div class="sidebar" id="sidebar">
+    <a href="#">🏠 <span data-en="Home">الصفحة الرئيسية</span></a>
+    <a href="#">🎓 <span data-en="Learning Platform">المنصة التعليمية</span></a>
+    <a href="#">🔐 <span data-en="Login">تسجيل الدخول</span></a>
+  </div>
+
+  <div class="container">
+    <img src="https://i.imgur.com/6VBx3io.png" alt="Profile">
+    <h1 id="name" data-en="Ibrahim Mohamed">إبراهيم محمد</h1>
+
+    <div class="skills">
+      <div class="skill"><span>HTML</span><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+      <div class="skill"><span>CSS</span><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+      <div class="skill"><span>JavaScript</span><div class="progress"><div class="progress-bar" style="width:80%"></div></div></div>
+      <div class="skill"><span>Bootstrap</span><div class="progress"><div class="progress-bar" style="width:75%"></div></div></div>
+      <div class="skill"><span>PHP</span><div class="progress"><div class="progress-bar" style="width:70%"></div></div></div>
+    </div>
+
+    <div class="comments mt-4">
+      <h4 data-en="Leave a Comment">اكتب تعليقك</h4>
+      <textarea id="comment" placeholder="اكتب هنا..."></textarea>
+      <button onclick="addComment()">إرسال</button>
+      <div id="commentList" class="mt-3"></div>
+    </div>
+  </div>
+
+  <button class="lang-btn" onclick="toggleLang()">🌐</button>
+  <button class="music-btn" onclick="toggleMusic()">🔊</button>
+  <audio id="bgMusic" loop autoplay volume="0.2">
+    <source src="https://cdn.pixabay.com/audio/2024/03/13/audio_d1b0e2e8a4.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('active');
+    }
+
+    function toggleLang() {
+      const isArabic = document.documentElement.lang === 'ar';
+      document.documentElement.lang = isArabic ? 'en' : 'ar';
+      document.documentElement.dir = isArabic ? 'ltr' : 'rtl';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const temp = el.innerText;
+        el.innerText = el.getAttribute('data-en');
+        el.setAttribute('data-en', temp);
+      });
+    }
+
+    const commentList = document.getElementById('commentList');
+    function addComment() {
+      const text = document.getElementById('comment').value.trim();
+      if (text) {
+        const div = document.createElement('div');
+        div.style.background = 'rgba(255,255,255,0.15)';
+        div.style.marginTop = '10px';
+        div.style.padding = '10px';
+        div.style.borderRadius = '8px';
+        div.textContent = text;
+        commentList.appendChild(div);
+        document.getElementById('comment').value = '';
+        saveComments();
+      }
+    }
+
+    function saveComments() {
+      localStorage.setItem('comments', commentList.innerHTML);
+    }
+
+    window.onload = () => {
+      commentList.innerHTML = localStorage.getItem('comments') || '';
+    };
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) music.play();
+      else music.pause();
+    }
+  </script>
+</body>
+</html>
